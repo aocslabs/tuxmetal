@@ -1,35 +1,92 @@
 # Progres
 
-Terakhir diperbarui: 19 Desember 2026.
+<!-- bar:mvp -->
+(menunggu pembaruan)
+<!-- /bar -->
 
-## Keadaan sekarang
+<!-- bar:harian -->
+(menunggu pembaruan)
+<!-- /bar -->
 
-| Tahap | Status |
-|---|---|
-| ROM resmi di kedua slot, data dihapus | ✅ Selesai di tablet |
-| Root Android (Magisk 31.1, slot A) | ✅ Selesai di tablet |
-| Cadangan partisi | ✅ Selesai, checksum cocok |
-| Partisi `linux` 47,9 GiB | ✅ Selesai, Android tetap menyala |
-| Pembaruan otomatis Android dimatikan | ✅ Selesai |
-| Image boot Linux + footer AVB | ✅ Dibuat, lolos `avbtool verify_image` |
-| Image sistem Linux (Hyprland, Quickshell, menu) | ✅ Dibuat (5,3 GB), `e2fsck` bersih |
-| **Linux menyala di tablet** | ⬜ Belum dicoba |
-| Menu boot di layar tablet | ⬜ Belum dicoba |
-| Modul pengembali slot di Android | ⬜ Belum dipasang |
-| Uji hardware | ⬜ Belum |
+**MVP** = menu muncul saat power on, bisa memilih Android dan Linux bolak-balik, layar sentuh dan volume berfungsi.
 
-Tablet sekarang: Android menyala normal dari slot A. Slot B masih berisi boot bawaan Xiaomi dan partisi `linux` kosong.
+> **Cara memperbarui:** buka [mode edit](https://github.com/aocslabs/xiaomi-pad7-dualboot/edit/main/docs/PROGRES.md), ubah `[ ]` menjadi `[x]`, lalu **Commit changes**. Bar persen di sini dan di README berubah sendiri beberapa saat kemudian. Persen dihitung dari jumlah langkah, bukan dari waktu.
 
-## Sudah diuji di PC saja
+```mermaid
+flowchart LR
+  A[Siapkan tablet] --> B[Buat image di PC] --> C[Flash dan nyala pertama] --> D[Menu dan pindah OS] --> E((MVP)) --> F[Uji harian]
+```
 
-- Menu boot: uji mandiri lolos, versi ARM64 juga lolos lewat emulator.
-- `hyprland.lua`: lolos `Hyprland --verify-config` versi 0.57.2.
-- Panel Quickshell: tampil benar di compositor uji (sway), **belum** di Hyprland.
-- `gpt_split.py`: uji mandiri lolos, hasilnya juga dibaca benar oleh `sgdisk` dan kernel.
+<!-- mvp -->
+<details>
+<summary><b>1. Siapkan tablet</b></summary>
 
-## Langkah berikutnya menuju MVP
+- [x] ROM resmi di kedua slot, data dihapus
+- [x] Root Android dengan Magisk 31.1 di slot A
+- [x] Cadangan partisi, checksum cocok
+- [x] Partisi `linux` 47,9 GiB, Android tetap menyala
+- [x] Pembaruan otomatis Android dimatikan
 
-MVP: menu muncul saat power on, bisa memilih Android dan Linux bolak-balik, layar sentuh dan volume berfungsi.
+</details>
+
+<details>
+<summary><b>2. Buat image di PC</b></summary>
+
+- [x] Image boot Linux dengan footer AVB, lolos `avbtool verify_image`
+- [x] Menu boot dan `uke-slot` dikompilasi untuk ARM64
+- [x] Hyprland, Quickshell, dan konfigurasi sentuh masuk image
+- [x] Image sistem 5,3 GB, `e2fsck` bersih
+- [x] Modul Android pengembali slot dikemas
+
+</details>
+
+<details open>
+<summary><b>3. Flash dan nyala pertama</b></summary>
+
+- [ ] Image Linux di-flash ke tablet
+- [ ] Linux menyala sampai layar login
+- [ ] Masuk ke Hyprland, panel Quickshell tampil
+- [ ] Layar sentuh berfungsi
+- [ ] Tombol volume berfungsi
+
+</details>
+
+<details open>
+<summary><b>4. Menu dan pindah OS</b></summary>
+
+- [ ] Pindah manual dari Linux ke Android dengan `uke-slot a`
+- [ ] Menu boot muncul di layar tablet saat power on
+- [ ] Modul Magisk dipasang, menu kembali setelah Android
+- [ ] Bolak-balik Linux dan Android 5 kali, termasuk dari mati total
+
+</details>
+<!-- /mvp -->
+
+<!-- harian -->
+<details>
+<summary><b>5. Uji sebelum dipakai sehari-hari (setelah MVP)</b></summary>
+
+- [ ] 10 kali power on, menu selalu muncul
+- [ ] Tulis berulang ke penyimpanan, tanpa `OCS error` dan root tidak read-only
+- [ ] Sentuh multi-jari di 4 arah rotasi
+- [ ] Tombol power dan kecerahan
+- [ ] Wi-Fi
+- [ ] Bluetooth
+- [ ] Speaker dan mikrofon
+- [ ] Kamera
+- [ ] Pengisian daya
+- [ ] Tidur dan bangun
+- [ ] GPU memakai Freedreno/Turnip, bukan llvmpipe
+- [ ] `fastboot set_active a` terbukti mengembalikan Android
+- [ ] Akses penyiapan lewat USB dilepas
+
+</details>
+<!-- /harian -->
+
+## Perintah untuk langkah 3 dan 4
+
+<details>
+<summary><b>Buka panduan flash</b></summary>
 
 1. Colok tablet dan masuk fastboot (`adb reboot bootloader`). Flash dari folder kerja di PC:
 
@@ -61,18 +118,19 @@ MVP: menu muncul saat power on, bisa memilih Android dan Linux bolak-balik, laya
 6. Baru setelah itu aktifkan menu: `systemctl enable uke-bootmenu`.
 7. Pasang `uke-bootmenu-return.zip` di Magisk, lalu uji bolak-balik 5 kali, termasuk dari mati total.
 
-## Uji yang wajib sebelum dipakai sehari-hari
+</details>
 
-| Uji | Hasil |
-|---|---|
-| 10 kali power on, menu selalu muncul | – |
-| Tulis berulang ke penyimpanan, tanpa `OCS error` dan root tidak read-only | – |
-| Sentuh multi-jari di 4 arah rotasi | – |
-| Volume, power, kecerahan | – |
-| Wi-Fi, Bluetooth | – |
-| Speaker, mikrofon, kamera | – |
-| Pengisian daya, tidur dan bangun | – |
-| GPU memakai Freedreno/Turnip, bukan llvmpipe | – |
+## Sudah diuji di PC saja
+
+<details>
+<summary><b>Buka daftar</b></summary>
+
+- Menu boot: uji mandiri lolos, versi ARM64 juga lolos lewat emulator.
+- `hyprland.lua`: lolos `Hyprland --verify-config` versi 0.57.2.
+- Panel Quickshell: tampil benar di compositor uji (sway), **belum** di Hyprland.
+- `gpt_split.py`: uji mandiri lolos, hasilnya juga dibaca benar oleh `sgdisk` dan kernel.
+
+</details>
 
 ## Belum pasti
 
