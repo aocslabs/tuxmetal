@@ -1,0 +1,68 @@
+-- Hyprland 0.57 for Xiaomi Pad 7 (uke). Touch first, keyboard optional.
+-- Bar, quick settings, launcher and on-screen keyboard live in quickshell/.
+
+-- Calibration knobs: SCALE for UI size, uke-rotate owns the orientation.
+local PANEL, SCALE = "DSI-1", 2
+
+hl.monitor({ output = PANEL, mode = "preferred", position = "0x0", scale = SCALE })
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+
+hl.env("XCURSOR_SIZE", "24")
+hl.env("QT_QPA_PLATFORM", "wayland;xcb")
+hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+
+local shell = function(call) return hl.dsp.exec_cmd("qs ipc call " .. call) end
+
+hl.on("hyprland.start", function()
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE")
+    hl.exec_cmd("qs")
+    hl.exec_cmd("uke-rotate")
+    hl.exec_cmd("hypridle")
+    hl.exec_cmd("systemctl --user start hyprpolkitagent")
+end)
+
+hl.config({
+    general = { gaps_in = 4, gaps_out = 8, border_size = 2, layout = "dwindle", resize_on_border = true,
+        extend_border_grab_area = 24,
+        col = { active_border = "rgba(7fc8ffee)", inactive_border = "rgba(40485599)" } },
+    decoration = { rounding = 12, shadow = { enabled = false }, blur = { enabled = false } }, -- battery
+    dwindle = { preserve_split = true },
+    misc = { disable_hyprland_logo = true, disable_splash_rendering = true, force_default_wallpaper = 0,
+        key_press_enables_dpms = true, vrr = 1 },
+    input = { kb_layout = "us", follow_mouse = 1, touchpad = { natural_scroll = true },
+        touchdevice = { output = PANEL } },
+    gestures = { workspace_swipe_touch = true, workspace_swipe_create_new = true },
+})
+
+hl.curve("out", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
+hl.animation({ leaf = "global", enabled = true, speed = 3, bezier = "out" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "out", style = "slide" })
+
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+
+-- Tablet buttons, also on the lock screen.
+local held = { locked = true, repeating = true }
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), held)
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), held)
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), held)
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), held)
+hl.bind("XF86PowerOff", hl.dsp.exec_cmd("uke-power-key"), { locked = true })
+
+local mod = "SUPER"
+hl.bind(mod .. " + Return", hl.dsp.exec_cmd("foot"))
+hl.bind(mod .. " + D", shell("shell launcher"))
+hl.bind(mod .. " + K", shell("shell keyboard"))
+hl.bind(mod .. " + Q", hl.dsp.window.close())
+hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mod .. " + F", hl.dsp.window.fullscreen())
+hl.bind(mod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
+for _, d in ipairs({ "left", "right", "up", "down" }) do
+    hl.bind(mod .. " + " .. d, hl.dsp.focus({ direction = d }))
+end
+for i = 1, 9 do
+    hl.bind(mod .. " + " .. i, hl.dsp.focus({ workspace = i }))
+    hl.bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+end
+hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })

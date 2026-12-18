@@ -1,0 +1,11 @@
+[Unit]
+Description=Setup-time USB link (serial + SSH), remove after setup
+After=firewalld.service NetworkManager.service
+Conflicts=uke-cdc-acm.service uke-usb-network.service uke-usb-recovery.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/uke-devlink
+ExecStop=/usr/local/sbin/uke-devlink stop
+[Install]
+WantedBy=multi-user.target

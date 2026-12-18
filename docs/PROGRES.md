@@ -1,0 +1,117 @@
+# Progres
+
+Terakhir diperbarui: 19 Desember 2026.
+
+## Keadaan sekarang
+
+| Tahap | Status |
+|---|---|
+| ROM resmi di kedua slot, data dihapus | ✅ Selesai di tablet |
+| Root Android (Magisk 31.1, slot A) | ✅ Selesai di tablet |
+| Cadangan partisi | ✅ Selesai, checksum cocok |
+| Partisi `linux` 47,9 GiB | ✅ Selesai, Android tetap menyala |
+| Pembaruan otomatis Android dimatikan | ✅ Selesai |
+| Image boot Linux + footer AVB | ✅ Dibuat, lolos `avbtool verify_image` |
+| Image sistem Linux (Hyprland, Quickshell, menu) | ✅ Dibuat (5,3 GB), `e2fsck` bersih |
+| **Linux menyala di tablet** | ⬜ Belum dicoba |
+| Menu boot di layar tablet | ⬜ Belum dicoba |
+| Modul pengembali slot di Android | ⬜ Belum dipasang |
+| Uji hardware | ⬜ Belum |
+
+Tablet sekarang: Android menyala normal dari slot A. Slot B masih berisi boot bawaan Xiaomi dan partisi `linux` kosong.
+
+## Sudah diuji di PC saja
+
+- Menu boot: uji mandiri lolos, versi ARM64 juga lolos lewat emulator.
+- `hyprland.lua`: lolos `Hyprland --verify-config` versi 0.57.2.
+- Panel Quickshell: tampil benar di compositor uji (sway), **belum** di Hyprland.
+- `gpt_split.py`: uji mandiri lolos, hasilnya juga dibaca benar oleh `sgdisk` dan kernel.
+
+## Langkah berikutnya menuju MVP
+
+MVP: menu muncul saat power on, bisa memilih Android dan Linux bolak-balik, layar sentuh dan volume berfungsi.
+
+1. Colok tablet dan masuk fastboot (`adb reboot bootloader`). Flash dari folder kerja di PC:
+
+   ```powershell
+   fastboot flash linux image\linux-hyprland.sparse.img
+   ```
+
+   ```powershell
+   fastboot flash boot_b image\boot_b-7.3.9-8.img
+   ```
+
+   ```powershell
+   fastboot set_active b
+   ```
+
+   ```powershell
+   fastboot reboot
+   ```
+
+2. Tunggu nyala pertama. Kalau gagal, ikuti [PEMULIHAN](PEMULIHAN.md) dan baca log Linux dari Android.
+3. Masuk dari PC lewat USB. Beri adaptor USB barunya alamat `10.77.0.1/30`, lalu:
+
+   ```powershell
+   ssh -i keys\id_ed25519 root@10.77.0.2
+   ```
+
+4. Selesaikan wizard akun di layar. Kata sandi diketik sendiri oleh pemilik. Pilih sesi **Hyprland** di layar login.
+5. Cek `uke-slot status`, lalu coba `uke-slot a` dan restart. Harus masuk Android.
+6. Baru setelah itu aktifkan menu: `systemctl enable uke-bootmenu`.
+7. Pasang `uke-bootmenu-return.zip` di Magisk, lalu uji bolak-balik 5 kali, termasuk dari mati total.
+
+## Uji yang wajib sebelum dipakai sehari-hari
+
+| Uji | Hasil |
+|---|---|
+| 10 kali power on, menu selalu muncul | – |
+| Tulis berulang ke penyimpanan, tanpa `OCS error` dan root tidak read-only | – |
+| Sentuh multi-jari di 4 arah rotasi | – |
+| Volume, power, kecerahan | – |
+| Wi-Fi, Bluetooth | – |
+| Speaker, mikrofon, kamera | – |
+| Pengisian daya, tidur dan bangun | – |
+| GPU memakai Freedreno/Turnip, bukan llvmpipe | – |
+
+## Belum pasti
+
+- Layar sentuh mungkin butuh data acuan di `/var/lib/uke-touch/reference.bin`. Siapkan mouse atau keyboard USB-C.
+- Arah layar dan skala mungkin perlu disetel (`UKE_MENU_ROTATE`, `UKE_SCALE`).
+- Hyprland belum menjadi sesi bawaan, dan `hyprlock.conf` belum ditulis.
+
+## Setelah semua jalan
+
+Lepas akses penyiapan:
+
+```sh
+systemctl disable --now uke-devlink sshd serial-getty@ttyGS0
+rm -r /root/.ssh /etc/ssh/sshd_config.d/10-uke-setup.conf /etc/systemd/system/uke-devlink.service /usr/local/sbin/uke-devlink /etc/systemd/system/serial-getty@ttyGS0.service.d
+```
+
+Selama akses ini aktif, siapa pun yang mencolok kabel USB ke tablet mendapat konsol **root tanpa kata sandi**.
+
+## Membangun ulang dari nol
+
+Butuh Fedora di WSL2. Urutannya:
+
+| Urutan | Skrip | Hasil |
+|---|---|---|
+| 1 | `scripts/1-build-base.sh` | Root Fedora ARM64 dan RPM kernel |
+| 2 | `scripts/2-copy-root.sh` | Salinan root yang boleh diubah |
+| 3 | `scripts/customize-root.sh` | Hyprland, Quickshell, menu boot |
+| 4 | `scripts/make-image.sh` | Image ext4 untuk partisi `linux` |
+| 5 | `scripts/boot-image.sh` | Image untuk `boot_b` |
+| 6 | `scripts/root-init-boot.sh` | `init_boot` dengan Magisk |
+| 7 | `scripts/android-module.sh` | Modul Magisk pengembali slot |
+
+Untuk tablet: `backup.sh`, `gpt_split.py`, lalu `partition.sh`. **`partition.sh` menghapus data Android.**
+
+## Berkas lokal (tidak di GitHub)
+
+| Image siap flash | SHA-256 |
+|---|---|
+| `image/linux-hyprland.sparse.img` | `4cd17fa86f5a117e67feb14c71070ab24d34236907325c3572714d41ed9f6fd5` |
+| `image/boot_b-7.3.9-8.img` | `54c6b2aa37559535f28be0b8a711feaf36960f731513e3edf3723748689bdb36` |
+
+Semua ada di folder `uke-dualboot` pada drive F di PC: `rom/`, `backup/`, `image/`, `magisk/`, `avb/`, `keys/`, dan WSL `uke-build`.
