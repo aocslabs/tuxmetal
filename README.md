@@ -3,7 +3,7 @@
 Android di slot A, Fedora dengan **Hyprland + Quickshell** di slot B, dan menu pilihan mirip rEFInd saat tablet dinyalakan.
 
 <!-- bar:mvp -->
-(menunggu pembaruan)
+**Menuju MVP: 52%** `██████████░░░░░░░░░░` 10 dari 19 langkah
 <!-- /bar -->
 
 > **Linux belum pernah dinyalakan di tablet.** Rincian langkah dan checklist ada di [PROGRES](docs/PROGRES.md).
