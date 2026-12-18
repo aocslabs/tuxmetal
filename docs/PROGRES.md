@@ -10,7 +10,7 @@
 
 **MVP** = menu muncul saat power on, bisa memilih Android dan Linux bolak-balik, layar sentuh dan volume berfungsi.
 
-> **Cara memperbarui:** buka [mode edit](https://github.com/aocslabs/xiaomi-pad7-dualboot/edit/main/docs/PROGRES.md), ubah `[ ]` menjadi `[x]`, lalu **Commit changes**. Bar persen di sini dan di README berubah sendiri beberapa saat kemudian. Persen dihitung dari jumlah langkah, bukan dari waktu.
+> **Cara memperbarui:** tutup [issue](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues) langkahnya, atau ubah `[ ]` menjadi `[x]` di [mode edit](https://github.com/aocslabs/xiaomi-pad7-dualboot/edit/main/docs/PROGRES.md). Keduanya saling mengikuti, dan bar persen berubah sendiri beberapa saat kemudian. Persen dihitung dari jumlah langkah, bukan dari waktu.
 
 ```mermaid
 flowchart LR
@@ -43,21 +43,21 @@ flowchart LR
 <details open>
 <summary><b>3. Flash dan nyala pertama</b></summary>
 
-- [ ] Image Linux di-flash ke tablet
-- [ ] Linux menyala sampai layar login
-- [ ] Masuk ke Hyprland, panel Quickshell tampil
-- [ ] Layar sentuh berfungsi
-- [ ] Tombol volume berfungsi
+- [ ] Image Linux di-flash ke tablet [#2](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/2)
+- [ ] Linux menyala sampai layar login [#3](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/3)
+- [ ] Masuk ke Hyprland, panel Quickshell tampil [#4](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/4)
+- [ ] Layar sentuh berfungsi [#5](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/5)
+- [ ] Tombol volume berfungsi [#6](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/6)
 
 </details>
 
 <details open>
 <summary><b>4. Menu dan pindah OS</b></summary>
 
-- [ ] Pindah manual dari Linux ke Android dengan `uke-slot a`
-- [ ] Menu boot muncul di layar tablet saat power on
-- [ ] Modul Magisk dipasang, menu kembali setelah Android
-- [ ] Bolak-balik Linux dan Android 5 kali, termasuk dari mati total
+- [ ] Pindah manual dari Linux ke Android dengan `uke-slot a` [#7](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/7)
+- [ ] Menu boot muncul di layar tablet saat power on [#8](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/8)
+- [ ] Modul Magisk dipasang, menu kembali setelah Android [#9](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/9)
+- [ ] Bolak-balik Linux dan Android 5 kali, termasuk dari mati total [#10](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/10)
 
 </details>
 <!-- /mvp -->
@@ -66,19 +66,19 @@ flowchart LR
 <details>
 <summary><b>5. Uji sebelum dipakai sehari-hari (setelah MVP)</b></summary>
 
-- [ ] 10 kali power on, menu selalu muncul
-- [ ] Tulis berulang ke penyimpanan, tanpa `OCS error` dan root tidak read-only
-- [ ] Sentuh multi-jari di 4 arah rotasi
-- [ ] Tombol power dan kecerahan
-- [ ] Wi-Fi
-- [ ] Bluetooth
-- [ ] Speaker dan mikrofon
-- [ ] Kamera
-- [ ] Pengisian daya
-- [ ] Tidur dan bangun
-- [ ] GPU memakai Freedreno/Turnip, bukan llvmpipe
-- [ ] `fastboot set_active a` terbukti mengembalikan Android
-- [ ] Akses penyiapan lewat USB dilepas
+- [ ] 10 kali power on, menu selalu muncul [#11](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/11)
+- [ ] Tulis berulang ke penyimpanan, tanpa `OCS error` dan root tidak read-only [#12](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/12)
+- [ ] Sentuh multi-jari di 4 arah rotasi [#13](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/13)
+- [ ] Tombol power dan kecerahan [#14](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/14)
+- [ ] Wi-Fi [#15](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/15)
+- [ ] Bluetooth [#16](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/16)
+- [ ] Speaker dan mikrofon [#17](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/17)
+- [ ] Kamera [#18](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/18)
+- [ ] Pengisian daya [#19](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/19)
+- [ ] Tidur dan bangun [#20](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/20)
+- [ ] GPU memakai Freedreno/Turnip, bukan llvmpipe [#21](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/21)
+- [ ] `fastboot set_active a` terbukti mengembalikan Android [#22](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/22)
+- [ ] Akses penyiapan lewat USB dilepas [#23](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/23)
 
 </details>
 <!-- /harian -->
