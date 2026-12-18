@@ -5,7 +5,7 @@
 <!-- /bar -->
 
 <!-- bar:harian -->
-**Siap dipakai harian: 7%** `█░░░░░░░░░░░░░░░░░░░` 1 dari 13 langkah
+**Siap dipakai harian: 0%** `░░░░░░░░░░░░░░░░░░░░` 0 dari 13 langkah
 <!-- /bar -->
 
 **MVP** = menu muncul saat power on, bisa memilih Android dan Linux bolak-balik, layar sentuh dan volume berfungsi.
