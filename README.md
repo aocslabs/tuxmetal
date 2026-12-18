@@ -1,28 +1,89 @@
-# Dual boot Android + Linux di Xiaomi Pad 7 (`uke`)
+<h1 align="center">Xiaomi Pad 7 Dual Boot</h1>
 
-Android di slot A, Fedora dengan **Hyprland + Quickshell** di slot B, dan menu pilihan mirip rEFInd saat tablet dinyalakan.
+<p align="center">
+  Android dan Linux di satu tablet, dengan menu pilihan mirip rEFInd saat dinyalakan.<br>
+  Fedora ARM64 · Hyprland · Quickshell
+</p>
+
+<p align="center">
+  <a href="https://github.com/aocslabs/xiaomi-pad7-dualboot/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/aocslabs/xiaomi-pad7-dualboot/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/aocslabs/xiaomi-pad7-dualboot/milestone/1"><img alt="Progres MVP" src="https://img.shields.io/github/milestones/progress/aocslabs/xiaomi-pad7-dualboot/1?label=issue%20MVP"></a>
+  <a href="https://github.com/aocslabs/xiaomi-pad7-dualboot/issues"><img alt="Issue terbuka" src="https://img.shields.io/github/issues/aocslabs/xiaomi-pad7-dualboot?label=issue"></a>
+  <a href="https://github.com/aocslabs/xiaomi-pad7-dualboot/releases"><img alt="Rilis" src="https://img.shields.io/github/v/release/aocslabs/xiaomi-pad7-dualboot?include_prereleases&label=rilis"></a>
+  <a href="LICENSE"><img alt="Lisensi MIT" src="https://img.shields.io/github/license/aocslabs/xiaomi-pad7-dualboot?label=lisensi"></a>
+</p>
+
+<p align="center"><img src="docs/img/bootmenu.png" alt="Menu boot dengan pilihan Linux, Android, dan Matikan" width="640"></p>
+
+<p align="center">
+  <a href="docs/PROGRES.md">Progres</a> ·
+  <a href="https://github.com/aocslabs/xiaomi-pad7-dualboot/milestones">Roadmap</a> ·
+  <a href="https://github.com/aocslabs/xiaomi-pad7-dualboot/issues">Tracker</a> ·
+  <a href="docs/DESAIN.md">Desain</a> ·
+  <a href="docs/PETA-KERNEL.md">Peta kernel</a> ·
+  <a href="docs/PEMULIHAN.md">Pemulihan</a>
+</p>
+
+## Status
 
 <!-- bar:mvp -->
 **Menuju MVP: 52%** `██████████░░░░░░░░░░` 10 dari 19 langkah
 <!-- /bar -->
 
-> **Linux belum pernah dinyalakan di tablet.** Rincian langkah dan checklist ada di [PROGRES](docs/PROGRES.md).
+> [!WARNING]
+> **Tahap alpha. Linux belum pernah dinyalakan di tablet.** Root, cadangan, dan partisi sudah dikerjakan di tablet asli, sedangkan image Linux baru diperiksa di PC. Membuka bootloader dan mengubah partisi menghapus data, dan kesalahan bisa membuat tablet tidak menyala.
 
-![Menu boot](docs/img/bootmenu.png)
-![Panel dan keyboard layar](docs/img/panel-keyboard.png)
+## Fitur
 
-*Gambar menu dihasilkan mode `--preview`. Panel Quickshell diambil dari compositor uji di PC, bukan dari tablet.*
-
-## Mulai dari mana
-
-| Ingin apa | Buka |
+| Fitur | Status |
 |---|---|
-| Melanjutkan pekerjaan | [docs/PROGRES.md](docs/PROGRES.md) |
-| Tablet bermasalah | [docs/PEMULIHAN.md](docs/PEMULIHAN.md) |
-| Memahami cara kerjanya | [docs/DESAIN.md](docs/DESAIN.md) |
-| Driver, kernel, dan status hardware | [docs/PETA-KERNEL.md](docs/PETA-KERNEL.md) |
+| Menu boot dengan volume, power, dan sentuh | Lolos uji mandiri di PC |
+| Pindah slot dari Linux (`uke-slot`) dan dari Android (modul Magisk) | Dibuat, belum dicoba |
+| Hyprland: gestur, rotasi, tombol power dan volume | Konfigurasi valid, belum dicoba di tablet |
+| Quickshell: bar, pengaturan cepat, peluncur, keyboard layar | Tampil benar di PC |
+| Cadangan dan partisi dengan baca ulang | Dipakai di tablet |
 
-## Isi repo
+<details>
+<summary><b>Tampilan Quickshell</b> (diambil di PC, bukan di tablet)</summary>
+
+| Pengaturan cepat dan keyboard | Peluncur |
+|---|---|
+| ![Pengaturan cepat dan keyboard layar](docs/img/panel-keyboard.png) | ![Peluncur aplikasi](docs/img/launcher.png) |
+
+</details>
+
+## Dukungan hardware
+
+Semua baris menunggu uji di tablet ini. Laporan dari proyek hulu ada di [peta kernel](docs/PETA-KERNEL.md).
+
+| Bagian | Uji | Bagian | Uji |
+|---|---|---|---|
+| Layar sentuh | [#5](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/5) | Tombol volume | [#6](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/6) |
+| Sentuh saat rotasi | [#13](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/13) | Power dan kecerahan | [#14](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/14) |
+| Wi-Fi | [#15](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/15) | Bluetooth | [#16](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/16) |
+| Speaker dan mikrofon | [#17](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/17) | Kamera | [#18](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/18) |
+| Pengisian daya | [#19](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/19) | Tidur dan bangun | [#20](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/20) |
+| GPU | [#21](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/21) | Penyimpanan | [#12](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/12) |
+
+**Perangkat acuan:** Xiaomi Pad 7 `2410CRP4CG` (`uke`), Snapdragon 7+ Gen 3 (SM7675), 8/128 GB, HyperOS `OS3.0.304.0.WOZIDXM` (Android 16), bootloader terbuka. Jangan pakai untuk model, ROM, atau kapasitas lain tanpa memeriksa ulang setiap langkah.
+
+## Cara kerja
+
+```mermaid
+flowchart LR
+  P[Power on] --> K[Kernel Linux di slot B] --> M{Menu}
+  M -- Linux --> H[Hyprland]
+  M -- Android --> A[Restart ke slot A]
+  A -. modul Magisk mengaktifkan slot B .-> P
+```
+
+Android ada di slot A dan Linux di slot B dengan partisi sendiri. Rinciannya ada di [desain](docs/DESAIN.md).
+
+## Memulai
+
+Belum ada image siap pakai untuk umum. Untuk membangun sendiri, ikuti [Membangun ulang dari nol](docs/PROGRES.md#membangun-ulang-dari-nol), dan baca [panduan pemulihan](docs/PEMULIHAN.md) **sebelum** menulis apa pun ke tablet.
+
+## Struktur repo
 
 | Folder | Isi |
 |---|---|
@@ -33,10 +94,6 @@ Android di slot A, Fedora dengan **Hyprland + Quickshell** di slot B, dan menu p
 | `scripts/` | Build, root, cadangan, partisi, pembuatan image |
 | `sources.lock` | Commit persis dari proyek uke-linux yang dipakai |
 
-## Perangkat yang dipakai
-
-Xiaomi Pad 7 `2410CRP4CG`, Snapdragon 7+ Gen 3 (SM7675), RAM 8 GB, 128 GB (UFS SK hynix), HyperOS `OS3.0.304.0.WOZIDXM` (Android 16), bootloader terbuka. Jangan pakai untuk model, ROM, atau kapasitas lain tanpa memeriksa ulang setiap langkah.
-
 ## Yang sengaja tidak ada di sini
 
 | Berkas | Cara mendapatkannya |
@@ -46,6 +103,12 @@ Xiaomi Pad 7 `2410CRP4CG`, Snapdragon 7+ Gen 3 (SM7675), RAM 8 GB, 128 GB (UFS S
 | Magisk 31.1 | [Rilis resmi](https://github.com/topjohnwu/Magisk/releases/tag/v31.1), SHA-256 `89cefac0…c6e7` |
 | Cadangan tablet, kunci SSH | Unik dan rahasia, hanya ada di PC. **Jangan pernah di-commit** |
 
-## Berdasarkan
+## Berkontribusi
 
-[MCC45TR/uke-linux](https://github.com/MCC45TR/uke-linux) untuk kernel, firmware, dan paket hardware; COPR `nett00n/hyprland`; [Magisk](https://github.com/topjohnwu/Magisk). `uke-slot` menyertakan kode slot dari `uke-linux-hardware-support` (MIT) saat dikompilasi.
+Laporan uji hardware paling membantu. Lihat [CONTRIBUTING](CONTRIBUTING.md), pilih [issue yang terbuka](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues), atau [kirim laporan](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/new/choose). Riwayat versi ada di [CHANGELOG](CHANGELOG.md).
+
+## Kredit dan lisensi
+
+Dibangun di atas [MCC45TR/uke-linux](https://github.com/MCC45TR/uke-linux) (kernel, firmware, paket hardware), COPR `nett00n/hyprland`, dan [Magisk](https://github.com/topjohnwu/Magisk). `uke-slot` menyertakan kode slot dari `uke-linux-hardware-support` (MIT) saat dikompilasi.
+
+Kode di repo ini berlisensi [MIT](LICENSE). Komponen lain mengikuti lisensinya masing-masing. Proyek ini tidak berafiliasi dengan Xiaomi.

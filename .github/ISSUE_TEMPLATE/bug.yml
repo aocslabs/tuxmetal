@@ -1,0 +1,37 @@
+name: Laporan masalah
+description: Sesuatu tidak berjalan seperti yang tertulis
+labels: [bug]
+body:
+  - type: textarea
+    id: masalah
+    attributes:
+      label: Apa yang terjadi
+      description: Tulis juga apa yang seharusnya terjadi.
+    validations:
+      required: true
+  - type: textarea
+    id: langkah
+    attributes:
+      label: Langkah untuk mengulang
+    validations:
+      required: true
+  - type: dropdown
+    id: bagian
+    attributes:
+      label: Bagian
+      options: [Menu boot, Nyala atau kernel, Hyprland atau Quickshell, Android atau modul Magisk, Skrip build, Dokumentasi, Lainnya]
+    validations:
+      required: true
+  - type: input
+    id: perangkat
+    attributes:
+      label: Model tablet, versi ROM, dan commit repo
+      placeholder: 2410CRP4CG, OS3.0.304.0.WOZIDXM, abc1234
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Hapus nomor seri, alamat MAC, nama Wi-Fi, dan data pribadi lain sebelum menempel.
+      render: text

@@ -1,22 +1,39 @@
-name: Perbarui bar progres
+name: Sinkron progres
+# Issue ditutup/dibuka   -> centang di docs/PROGRES.md berubah.
+# docs/PROGRES.md diedit -> issue yang tertaut ditutup/dibuka.
 on:
   push:
     branches: [main]
     paths: [docs/PROGRES.md]
+  issues:
+    types: [closed, reopened]
 permissions:
   contents: write
+  issues: write
 concurrency: progress
 jobs:
-  bar:
+  sync:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - run: python3 scripts/progress.py
+      - run: gh issue list --state all --limit 500 --json number,state,stateReason > /tmp/issues.json
+      - name: Centang ke issue
+        if: github.event_name == 'push'
+        run: |
+          python3 scripts/progress.py push /tmp/issues.json | while read -r action number; do
+            [ -z "$number" ] || gh issue "$action" "$number"
+          done
+          python3 scripts/progress.py
+      - name: Issue ke centang
+        if: github.event_name == 'issues'
+        run: python3 scripts/progress.py pull /tmp/issues.json
       - run: |
           git diff --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Perbarui bar progres"
-          git push
+          git commit -am "Perbarui progres"
+          git pull --rebase && git push
