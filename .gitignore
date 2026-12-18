@@ -1,0 +1,13 @@
+*.img
+*.apk
+*.zip
+*.tgz
+*.bin
+*.pem
+*.rpm
+id_*
+keys/
+backup/
+rom/
+image/
+__pycache__/

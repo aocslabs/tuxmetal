@@ -1,0 +1,17 @@
+[Unit]
+Description=Pilihan boot Android / Linux
+After=systemd-udev-settle.service local-fs.target systemd-user-sessions.service
+Before=display-manager.service
+ConditionPathExists=/usr/local/sbin/uke-slot
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Reaching this point means kernel + root are healthy: keep slot B bootable.
+ExecStartPre=-/usr/local/sbin/uke-slot mark
+ExecStartPre=-/usr/bin/plymouth quit --retain-splash
+ExecStart=-/usr/local/sbin/uke-bootmenu
+TimeoutStartSec=infinity
+
+[Install]
+WantedBy=graphical.target

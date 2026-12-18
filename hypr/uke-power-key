@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Power button: screen off + lock, or screen back on.
+if hyprctl monitors -j | jq -e 'any(.[]; .dpmsStatus)' > /dev/null; then
+    loginctl lock-session; sleep 0.3
+    exec hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'
+fi
+exec hyprctl dispatch 'hl.dsp.dpms({ action = "on" })'

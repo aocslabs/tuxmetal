@@ -1,0 +1,6 @@
+id=uke_bootmenu_return
+name=Kembali ke menu boot Linux
+version=1.0
+versionCode=1
+author=uke-dualboot
+description=Setelah Android selesai menyala, slot B (Linux + menu boot) diaktifkan lagi untuk power on berikutnya. Matikan modul ini agar tablet selalu masuk Android.

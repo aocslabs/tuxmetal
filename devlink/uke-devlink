@@ -1,0 +1,32 @@
+#!/usr/bin/bash
+# Setup-time USB link: serial console plus Ethernet with key-only SSH.
+# Remove it when setup is finished: systemctl disable --now uke-devlink
+set -u
+g=/sys/kernel/config/usb_gadget/devlink
+stop() {
+    [[ -d $g ]] || return 0
+    echo > $g/UDC 2>/dev/null
+    rm -f $g/configs/c.1/{ncm.usb0,acm.GS0} $g/os_desc/c.1
+    rmdir $g/configs/c.1/strings/0x409 $g/configs/c.1 $g/functions/* $g/strings/0x409 $g 2>/dev/null
+}
+[[ ${1-} == stop ]] && { stop; exit; }
+modprobe -a libcomposite usb_f_acm usb_f_ncm 2>/dev/null
+mountpoint -q /sys/kernel/config || mount -t configfs configfs /sys/kernel/config
+for _ in {1..60}; do udc=$(ls /sys/class/udc | head -1); [[ -n $udc ]] && break; sleep 1; done
+[[ -n $udc ]] || { echo "no USB device controller"; exit 1; }
+stop
+mkdir -p $g/strings/0x409 $g/configs/c.1/strings/0x409 $g/functions/{ncm.usb0,acm.GS0}
+echo 0x1d6b > $g/idVendor; echo 0x0104 > $g/idProduct; echo 0x0200 > $g/bcdUSB; echo 0x0100 > $g/bcdDevice
+echo 0xEF > $g/bDeviceClass; echo 2 > $g/bDeviceSubClass; echo 1 > $g/bDeviceProtocol
+echo uke-setup > $g/strings/0x409/serialnumber; echo uke > $g/strings/0x409/manufacturer; echo "Pad 7 Linux" > $g/strings/0x409/product
+echo 02:77:00:00:01:02 > $g/functions/ncm.usb0/dev_addr; echo 02:77:00:00:01:01 > $g/functions/ncm.usb0/host_addr
+# Windows binds its own NCM driver from this descriptor.
+echo WINNCM > $g/functions/ncm.usb0/os_desc/interface.ncm/compatible_id
+echo 1 > $g/os_desc/use; echo 0xcd > $g/os_desc/b_vendor_code; echo MSFT100 > $g/os_desc/qw_sign
+ln -s $g/functions/ncm.usb0 $g/functions/acm.GS0 $g/configs/c.1/; ln -s $g/configs/c.1 $g/os_desc/
+echo "$udc" > $g/UDC || exit 1
+if=$(cat $g/functions/ncm.usb0/ifname); echo "bound $udc as $if"
+nmcli device set "$if" managed no 2>/dev/null
+ip address replace 10.77.0.2/30 dev "$if"; ip link set "$if" up
+firewall-cmd --zone=uke-recovery --change-interface="$if" 2>/dev/null
+exit 0

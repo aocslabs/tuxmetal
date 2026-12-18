@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Follow the accelerometer. `uke-rotate toggle` locks/unlocks rotation.
+# Knobs: UKE_PANEL, UKE_SCALE, UKE_ROTATE_OFFSET (quarter turns to add, 0-3).
+set -u
+lock=$XDG_RUNTIME_DIR/uke-rotate.lock
+if [[ ${1-} == toggle ]]; then
+    if [[ -e $lock ]]; then rm -f -- "$lock"; else : > "$lock"; fi
+    exit
+fi
+offset=${UKE_ROTATE_OFFSET:-0}
+monitor-sensor --accel | while read -r line; do
+    [[ -e $lock ]] && continue
+    case $line in
+        *normal*) t=0 ;; *right-up*) t=3 ;; *bottom-up*) t=2 ;; *left-up*) t=1 ;; *) continue ;;
+    esac
+    t=$(( (t + offset) % 4 ))
+    hyprctl eval "hl.monitor({ output = '${UKE_PANEL:-DSI-1}', mode = 'preferred', position = '0x0', scale = ${UKE_SCALE:-2}, transform = $t }); hl.config({ input = { touchdevice = { transform = $t } } })" > /dev/null
+done
