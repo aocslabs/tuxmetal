@@ -78,7 +78,7 @@ flowchart LR
 - [ ] Tidur dan bangun [#20](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/20)
 - [ ] GPU memakai Freedreno/Turnip, bukan llvmpipe [#21](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/21)
 - [ ] `fastboot set_active a` terbukti mengembalikan Android [#22](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/22)
-- [x] Akses penyiapan lewat USB dilepas [#23](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/23)
+- [ ] Akses penyiapan lewat USB dilepas [#23](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/23)
 
 </details>
 <!-- /harian -->
