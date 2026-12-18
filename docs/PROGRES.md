@@ -1,11 +1,11 @@
 # Progres
 
 <!-- bar:mvp -->
-(menunggu pembaruan)
+**Menuju MVP: 52%** `██████████░░░░░░░░░░` 10 dari 19 langkah
 <!-- /bar -->
 
 <!-- bar:harian -->
-(menunggu pembaruan)
+**Siap dipakai harian: 0%** `░░░░░░░░░░░░░░░░░░░░` 0 dari 13 langkah
 <!-- /bar -->
 
 **MVP** = menu muncul saat power on, bisa memilih Android dan Linux bolak-balik, layar sentuh dan volume berfungsi.
