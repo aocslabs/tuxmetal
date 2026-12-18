@@ -2,7 +2,11 @@
 
 Android di slot A, Fedora dengan **Hyprland + Quickshell** di slot B, dan menu pilihan mirip rEFInd saat tablet dinyalakan.
 
-> **Status: MVP belum pernah dinyalakan di tablet.** Root, cadangan, partisi, dan ROM sudah dikerjakan di tablet asli. Image Linux sudah dibuat di PC, tetapi belum di-flash. Lihat [PROGRES](docs/PROGRES.md).
+<!-- bar:mvp -->
+(menunggu pembaruan)
+<!-- /bar -->
+
+> **Linux belum pernah dinyalakan di tablet.** Rincian langkah dan checklist ada di [PROGRES](docs/PROGRES.md).
 
 ![Menu boot](docs/img/bootmenu.png)
 ![Panel dan keyboard layar](docs/img/panel-keyboard.png)
