@@ -5,7 +5,7 @@
 <!-- /bar -->
 
 <!-- bar:harian -->
-**Siap dipakai harian: 0%** `░░░░░░░░░░░░░░░░░░░░` 0 dari 13 langkah
+**Siap dipakai harian: 7%** `█░░░░░░░░░░░░░░░░░░░` 1 dari 13 langkah
 <!-- /bar -->
 
 **MVP** = menu muncul saat power on, bisa memilih Android dan Linux bolak-balik, layar sentuh dan volume berfungsi.
@@ -78,7 +78,7 @@ flowchart LR
 - [ ] Tidur dan bangun [#20](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/20)
 - [ ] GPU memakai Freedreno/Turnip, bukan llvmpipe [#21](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/21)
 - [ ] `fastboot set_active a` terbukti mengembalikan Android [#22](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/22)
-- [ ] Akses penyiapan lewat USB dilepas [#23](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/23)
+- [x] Akses penyiapan lewat USB dilepas [#23](https://github.com/aocslabs/xiaomi-pad7-dualboot/issues/23)
 
 </details>
 <!-- /harian -->
