@@ -16,7 +16,8 @@ in_root() { chroot "$root" /usr/bin/env -i HOME=/root LANG=C.UTF-8 PATH=/usr/bin
 
 in_root dnf -y copr enable nett00n/hyprland
 in_root dnf -y install hyprland quickshell hypridle hyprlock hyprpolkitagent xdg-desktop-portal-hyprland \
-    foot wtype jq brightnessctl iio-sensor-proxy blueman NetworkManager-tui google-noto-sans-fonts wireplumber
+    foot wtype jq brightnessctl iio-sensor-proxy blueman NetworkManager-tui google-noto-sans-fonts wireplumber \
+    mesa-demos libcamera-tools vulkan-tools upower
 in_root rpm -q hyprland quickshell
 # Serpantinum needs Quickshell 0.3+; Fedora's own build is older, the COPR one is not.
 in_root rpm -q --qf '%{version}\n' quickshell | awk -F. '$1 > 0 || $2 >= 3 { ok = 1 } END { exit !ok }'
@@ -52,6 +53,7 @@ install -Dm755 "$root/tmp/uke-bootmenu/uke-bootmenu" "$root/usr/local/sbin/uke-b
 install -Dm644 "$kit/bootmenu/uke-bootmenu.service" "$root/etc/systemd/system/uke-bootmenu.service"
 
 install -Dm755 -t "$root/usr/local/bin" "$kit/hypr/uke-rotate" "$kit/hypr/uke-power-key" "$kit/hypr/uke-shell"
+install -Dm755 "$kit/scripts/uke-cek.sh" "$root/usr/local/bin/uke-cek"
 install -Dm644 -t "$root/etc/skel/.config/hypr" "$kit/hypr/hyprland.lua" "$kit/hypr/hypridle.conf"
 install -Dm644 "$kit/quickshell/panel/shell.qml" "$root/etc/skel/.config/quickshell/uke-panel/shell.qml"
 install -Dm644 "$kit/quickshell/keyboard/shell.qml" "$root/etc/skel/.config/quickshell/uke-keyboard/shell.qml"

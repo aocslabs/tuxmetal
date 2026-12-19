@@ -7,6 +7,7 @@
 - Serpantinum 2.7.4 sebagai shell desktop, dipasang langsung ke image tanpa installer. `serpantinum-core`, `-gamma`, `-audio`, dan `matugen` 4 dikompilasi untuk ARM64 dari commit yang dikunci di `sources.lock`.
 - Pengaturan awal tablet untuk Serpantinum: bahasa Indonesia, ukuran sentuh lebih besar, telemetri dan pembaruan otomatis mati.
 - `uke-shell` menyalakan Serpantinum, atau panel cadangan bila Serpantinum gagal.
+- `uke-cek` memeriksa CPU, GPU, RAM, layar, sentuh, kamera, Wi-Fi, Bluetooth, audio, baterai, dan Serpantinum di tablet dalam satu perintah.
 
 ### Diubah
 

@@ -114,9 +114,10 @@ flowchart LR
    ```
 
 4. Selesaikan wizard akun di layar. Kata sandi diketik sendiri oleh pemilik. Pilih sesi **Hyprland** di layar login.
-5. Cek `uke-slot status`, lalu coba `uke-slot a` dan restart. Harus masuk Android.
-6. Baru setelah itu aktifkan menu: `systemctl enable uke-bootmenu`.
-7. Pasang `uke-bootmenu-return.zip` di Magisk, lalu uji bolak-balik 5 kali, termasuk dari mati total.
+5. Jalankan `sudo -E uke-cek` di terminal. Hasilnya satu baris per bagian (CPU, GPU, RAM, layar, sentuh, kamera, Wi-Fi, audio, baterai, Serpantinum). Tempel hasilnya ke issue yang cocok.
+6. Cek `uke-slot status`, lalu coba `uke-slot a` dan restart. Harus masuk Android.
+7. Baru setelah itu aktifkan menu: `systemctl enable uke-bootmenu`.
+8. Pasang `uke-bootmenu-return.zip` di Magisk, lalu uji bolak-balik 5 kali, termasuk dari mati total.
 
 </details>
 
