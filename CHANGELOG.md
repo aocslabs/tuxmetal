@@ -13,7 +13,7 @@ First release as **TuxMetal**, in two editions: **Aocsyslabs** (KDE, Hyprland an
 - Blur behind the background only, text stays sharp (foot, Alacritty, Konsole, kitty).
 - Battery with its percentage in the KDE bar.
 - Full screen over the bar: on KDE a swipe from the top edge brings the bar back, on Hyprland a handle at the top.
-- Ready for programming: C, C++, Rust, Go, Python, Node.js, Java, Zig, PHP, Lua; `uke-coding` adds RSCode and Claude Code.
+- Ready for programming: C, C++, Rust, Go, Python, Node.js, Java, Zig, PHP, Lua; `uke-coding` adds RSCode and an AI coding agent.
 - `cli/tuxmetal.py` checks support and installs step by step; AGENTS.md lets an AI agent drive it.
 - `uke-pulihkan` runs after every dnf transaction and puts back what package updates overwrite.
 

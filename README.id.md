@@ -10,8 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/INSTALL.md">Pasang</a> ·
-  <a href="AGENTS.md">Pasang dengan AI</a> ·
+  <a href="#pasang">Pasang</a> ·
   <a href="devices/README.md">Perangkat</a> ·
   <a href="docs/RECOVERY.md">Pemulihan</a> ·
   <a href="docs/DESIGN.md">Cara kerja</a> ·
@@ -40,17 +39,34 @@ python3 cli/tuxmetal.py check
 
 Perangkat baru masuk daftar setelah Linux benar-benar menyala di perangkat aslinya. Jangan pernah mem-flash berkas milik perangkat lain.
 
-## Pasang dengan AI
+## Pasang
 
-Buka repo ini di agen AI untuk coding seperti Claude Code, sambungkan tablet, lalu katakan:
+Ada tiga cara, dan pemeriksaannya sama. Sambungkan tablet ke PC dengan USB debugging menyala, lalu pilih satu.
 
-> Install TuxMetal on my device. Follow AGENTS.md and continue until it is done.
+### 1. Pakai agen AI (paling disarankan)
 
-[AGENTS.md](AGENTS.md) dan CLI membuat agen bekerja satu langkah demi satu langkah yang diperiksa. Model, ROM, ukuran penyimpanan, dan checksum berkas dicek sendiri. Agen wajib berhenti dan bertanya kepada Anda sebelum ada yang dihapus, dan tidak pernah mengunci bootloader. Langkah yang sama bisa dijalankan sendiri:
+Pakai agen AI apa saja yang bisa menjalankan perintah di PC Anda. Salin ini dan kirimkan:
+
+```text
+Pasang TuxMetal di tablet saya. Clone https://github.com/aocslabs/tuxmetal, baca AGENTS.md di dalamnya, lalu ikuti langkah demi langkah sampai finish. Jelaskan setiap langkah dalam bahasa Indonesia, dan tanya saya dulu sebelum ada yang dihapus.
+```
+
+Agen memeriksa sendiri PC Anda, model tablet, ROM, ukuran penyimpanan, dan setiap berkas, lalu memberi tahu bagian mana yang harus Anda kerjakan di tablet. Agen wajib berhenti dan bertanya sebelum ada yang dihapus, dan tidak pernah mengunci bootloader. Aturannya ada di [AGENTS.md](AGENTS.md).
+
+### 2. Pakai baris perintah
 
 ```sh
+git clone https://github.com/aocslabs/tuxmetal.git
+cd tuxmetal
+python3 cli/tuxmetal.py check
 python3 cli/tuxmetal.py next --work ~/tuxmetal
 ```
+
+`check` hanya membaca. `next` menyebut satu langkah dan tidak mengubah apa pun: kerjakan langkah itu dengan `run LANGKAH` sebagai ganti `next`, lalu minta `next` lagi. Di Windows, tulis `python`, bukan `python3`.
+
+### 3. Dengan tangan
+
+Semua perintah dan berkasnya, tanpa alat ini: [docs/INSTALL.md](docs/INSTALL.md#by-hand) (bahasa Inggris).
 
 Logika langkahnya sudah diuji dengan perangkat tiruan. Skrip di baliknya dipakai untuk memasang tablet acuan. Keduanya belum pernah dijalankan bersama di perangkat kedua.
 
@@ -80,7 +96,7 @@ Diukur di satu Pad 7 pada 21 Desember 2026. Angka Fedora KDE hasil hitungan. [Ca
 | ![Keyboard di Hyprland](docs/potret/hyprland-keyboard.jpg) | **Keyboard yang tidak menghalangi.** Jendela naik saat Anda mengetik, di KDE maupun Hyprland. Ada Esc, Tab, Ctrl, Super, Alt, Fn, dan panah. Lima gaya: penuh, satu tangan kiri, satu tangan kanan, kecil, terbelah. |
 | ![Pengaturan](docs/potret/settings-blur.jpg) | **Pengaturan dengan Rust.** Wi-Fi, Bluetooth, suara, layar, baterai, wallpaper, keyboard, dan bahasa. Kekuatan blur bisa dilihat langsung di pratinjau. Bahasa Indonesia dan Inggris. |
 | ![AocStore](docs/potret/aocstore-rustyard.jpg) | **AocStore.** Aplikasi Fedora dan Rustyard di katalog terpisah. Aplikasi Rustyard diperiksa asal, virus, dan perilakunya sebelum dipasang, lalu dijalankan di sandbox. |
-| ![RSCode](docs/potret/rscode.jpg) | **Siap untuk coding.** C, C++, Rust, Go, Python, Node.js, Java, Zig, PHP, dan Lua. `uke-coding` menambahkan [RSCode](https://github.com/rokartur/rscode), yaitu VS Code yang dibuat ulang dengan Rust, dan Claude Code. |
+| ![RSCode](docs/potret/rscode.jpg) | **Siap untuk coding.** C, C++, Rust, Go, Python, Node.js, Java, Zig, PHP, dan Lua. `uke-coding` menambahkan [RSCode](https://github.com/rokartur/rscode), yaitu VS Code yang dibuat ulang dengan Rust, dan agen AI untuk coding. |
 
 Rilis `v0.3.0-alpha.1` berisi semua ini, dalam dua edisi. Setiap bagiannya sudah diuji di tablet acuan; image barunya secara utuh belum pernah di-flash ke tablet. Installer dengan tombol masih berupa [desain](design).
 
@@ -127,7 +143,7 @@ Semua yang sudah diuji beserta hasilnya: [Progres](docs/PROGRESS.md).
 
 ## Yang sengaja tidak disertakan
 
-Firmware Xiaomi dan Qualcomm tidak boleh dibagikan ulang, jadi Linux menyalinnya dari tablet Anda sendiri saat pertama menyala. Cadangan dan kunci unik untuk setiap perangkat dan tidak boleh masuk repo. Claude Code diunduh dari Anthropic saat Anda memintanya.
+Firmware Xiaomi dan Qualcomm tidak boleh dibagikan ulang, jadi Linux menyalinnya dari tablet Anda sendiri saat pertama menyala. Cadangan dan kunci unik untuk setiap perangkat dan tidak boleh masuk repo. Agen AI yang ditawarkan `uke-coding` diunduh dari pembuatnya saat Anda memintanya.
 
 ## Berkontribusi
 

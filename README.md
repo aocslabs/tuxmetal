@@ -10,8 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/INSTALL.md">Install</a> ·
-  <a href="AGENTS.md">Install with AI</a> ·
+  <a href="#install">Install</a> ·
   <a href="devices/README.md">Devices</a> ·
   <a href="docs/RECOVERY.md">Recovery</a> ·
   <a href="docs/DESIGN.md">How it works</a> ·
@@ -38,17 +37,34 @@ python3 cli/tuxmetal.py check
 
 A device joins the list only after Linux started on the real thing. Never flash the files of another device.
 
-## Install with AI
+## Install
 
-Open this repository in an AI coding agent such as Claude Code, connect the tablet, and say:
+Three ways, the same checks in all of them. Connect the tablet to your PC with USB debugging on, then pick one.
 
-> Install TuxMetal on my device. Follow AGENTS.md and continue until it is done.
+### 1. With an AI agent (recommended)
 
-[AGENTS.md](AGENTS.md) and the CLI make the agent work one verified step at a time. It checks the model, ROM, storage size and file checksums itself. It has to stop and ask you before anything is erased, and it never locks the bootloader. You can run the same steps by hand:
+Use any AI coding agent that can run commands on your PC. Copy this and send it:
+
+```text
+Install TuxMetal on my tablet. Clone https://github.com/aocslabs/tuxmetal, read AGENTS.md in it and follow it step by step until it says finish. Explain every step in my language, and ask me before anything is erased.
+```
+
+It checks your PC, the model, the ROM, the storage size and every file by itself, and tells you when something is yours to do on the tablet. It has to stop and ask you before anything is erased, and it never locks the bootloader. The rules it follows are in [AGENTS.md](AGENTS.md).
+
+### 2. With the command line
 
 ```sh
+git clone https://github.com/aocslabs/tuxmetal.git
+cd tuxmetal
+python3 cli/tuxmetal.py check
 python3 cli/tuxmetal.py next --work ~/tuxmetal
 ```
+
+`check` only reads. `next` names one step and changes nothing: do that step with `run STEP` in place of `next`, then ask for `next` again. On Windows, write `python` instead of `python3`.
+
+### 3. By hand
+
+Every command and file, without the tool: [docs/INSTALL.md](docs/INSTALL.md#by-hand).
 
 The step logic is tested against a simulated device. The scripts behind it installed the reference tablet. The two have not yet been run together on a second device.
 
@@ -78,7 +94,7 @@ Measured on one Pad 7 on 21 December 2026. The Fedora KDE figure is calculated. 
 | ![Keyboard on Hyprland](docs/potret/hyprland-keyboard.jpg) | **A keyboard that stays out of the way.** The window moves up while you type, on KDE and on Hyprland. Esc, Tab, Ctrl, Super, Alt, Fn and arrows are there. Five layouts: full, left hand, right hand, small, split. |
 | ![Settings](docs/potret/settings-blur.jpg) | **Settings in Rust.** Wi-Fi, Bluetooth, sound, display, battery, wallpaper, keyboard and language. Blur has a live preview of its strength. English and Indonesian. |
 | ![AocStore](docs/potret/aocstore-rustyard.jpg) | **AocStore.** Fedora and Rustyard apps in separate catalogues. Rustyard apps are checked for origin, malware and behaviour before they are installed, then run in a sandbox. |
-| ![RSCode](docs/potret/rscode.jpg) | **Ready to code.** C, C++, Rust, Go, Python, Node.js, Java, Zig, PHP and Lua. `uke-coding` adds [RSCode](https://github.com/rokartur/rscode), VS Code rebuilt in Rust, and Claude Code. |
+| ![RSCode](docs/potret/rscode.jpg) | **Ready to code.** C, C++, Rust, Go, Python, Node.js, Java, Zig, PHP and Lua. `uke-coding` adds [RSCode](https://github.com/rokartur/rscode), VS Code rebuilt in Rust, and an AI coding agent. |
 
 Release `v0.3.0-alpha.1` has all of this, in two editions. Each piece was tested on the reference tablet; the new image as a whole has not been flashed onto one yet. The graphical installer is still a [design](design).
 
@@ -129,7 +145,7 @@ Everything tested, with results: [Progress](docs/PROGRESS.md).
 
 ## Not included, on purpose
 
-Xiaomi and Qualcomm firmware may not be redistributed, so Linux copies it from your own tablet on first start. Backups and keys are unique to each device and never belong in a repository. Claude Code is downloaded from Anthropic when you ask for it.
+Xiaomi and Qualcomm firmware may not be redistributed, so Linux copies it from your own tablet on first start. Backups and keys are unique to each device and never belong in a repository. The AI coding agent that `uke-coding` offers is downloaded from its maker when you ask for it.
 
 ## Contributing
 
