@@ -4,7 +4,7 @@ from pages import goto
 from fontTools.svgLib.path import parse_path
 from fontTools.pens.boundsPen import BoundsPen
 import json, os, re
-P = r'F:\uke-dualboot\work\potret' + '\\'
+P = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'potret', '')
 BG, BLOB, DEEP, NEON, MARK, SOFT, CARD, EDGE2 = '#18121E', '#2E164E', '#7410D2', '#AE3DFB', '#C264F4', '#E9D5FF', '#241733', '#5A2C96'
 from s_wall_shapes import ribbon, scallop
 goto('TuxMetal')

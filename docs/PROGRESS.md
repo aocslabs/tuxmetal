@@ -214,8 +214,6 @@ For the tablet: `backup.sh`, `gpt_split.py`, then `partition.sh`. **`partition.s
 
 Ready-to-use images are in the [releases](https://github.com/aocslabs/tuxmetal/releases). Only on the PC: the official ROM, the tablet backup, and the SSH keys.
 
-All of it is in the `uke-dualboot` folder on drive F on the PC: `rom/`, `backup/`, `image/`, `magisk/`, `avb/`, `keys/`, and the WSL `uke-build`.
-
 ## Touch test of the apps (21 December 2026)
 
 Each app was opened alone in an off-screen KWin and touched with a simulated finger (`scripts/uji-sentuh.sh`).

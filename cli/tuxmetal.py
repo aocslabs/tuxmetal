@@ -62,7 +62,10 @@ def verdict(dev, known):
     why = []
     if dev['mode'] == 'android' and dev['rom'] not in port['tested_roms']: why.append(f'ROM {dev["rom"] or "?"} is untested. Tested: {", ".join(port["tested_roms"])}.')
     if dev['bytes'] and not port['disk_bytes'][0] <= dev['bytes'] <= port['disk_bytes'][1]: why.append(f'Storage of {dev["bytes"] / 1e9:.0f} GB is untested. Tested: {port["storage"]}.')
-    return not why, why or [f'{port["name"]} ({port["soc"]}) runs TuxMetal natively.']
+    if why: return False, why
+    # Without root the storage cannot be read, and in fastboot the ROM cannot: say so instead of staying silent.
+    unread = [t for t, missing in ((f'storage size (only {port["storage"]})', not dev['bytes']), (f'ROM version (only {", ".join(port["tested_roms"])})', not dev['rom'])) if missing]
+    return True, [f'{port["name"]} ({port["soc"]}) runs TuxMetal natively.'] + ([f'NOT CHECKED YET: {" and ".join(unread)}. Compare it yourself before you unlock or erase anything.'] if unread else [])
 
 
 def sha(path):
@@ -77,14 +80,14 @@ def step(id, who, text, confirm=None, **more): return dict(id=id, who=who, what=
 
 def next_step(dev, work, port, done):
     """Pure decision. `done` holds what earlier steps left behind: files, backup, partitioned, rom, flashed."""
-    if 'flashed' in done: return step('finish', 'human', 'Choose Linux in the boot menu and create your account. Then, in Android, install menu-kembali-magisk.zip in Magisk so the menu also comes back after using Android.')
+    if 'flashed' in done: return step('finish', 'human', 'Choose Linux in the boot menu and create your account. Later, in Android: root it again (flashing the ROM removed it) and install menu-kembali-magisk.zip in Magisk, so the menu also comes back after using Android. Until then, fastboot set_active b brings Linux back.')
     if not dev['unlocked']: return step('unlock', 'human', "Unlock the bootloader with the maker's official tool. This erases the device. Never lock it again while Linux is installed.")
     if 'files' not in done: return step('files', 'agent', f'Download release {port["release"]} and check it against its SHA-256 sums.')
     if 'partitioned' not in done and not dev['linux']:
         if dev['mode'] != 'android': return step('android', 'human', 'Start Android: the backup and the partitioning need it.')
-        if not dev['root']: return step('root', 'human', 'Root Android with Magisk, then allow superuser access for "Shell". scripts/root-init-boot.sh patches the init_boot.img of your own ROM.')
+        if not dev['root']: return step('root', 'human', 'Root Android with Magisk, then allow superuser access for "Shell". docs/INSTALL.md, part Rooting, says how.')
         if 'backup' not in done: return step('backup', 'agent', 'Back up every partition except your files. The result is unique to this device: never share or upload it.')
-        return step('partition', 'agent', f'Shrink Android to {port["android_gib"]} GiB and add a Linux partition. THIS ERASES ALL PHOTOS, APPS AND FILES IN ANDROID.', 'ERASE-ANDROID-DATA')
+        return step('partition', 'agent', f'Shrink Android to {port["android_gib"]} GiB and add a Linux partition. THIS ERASES ALL PHOTOS, APPS AND FILES IN ANDROID. Before you agree: the official fastboot ROM {port["tested_roms"][0]} must already be unpacked on this PC, with flash_all in it. Android does not start again without it.', 'ERASE-ANDROID-DATA')
     if 'rom' not in done: return step('rom', 'human', 'Flash the same official ROM version again with flash_all (NEVER flash_all_lock), start Android once, then go to fastboot.', 'ROM-FLASHED')
     if dev['mode'] != 'fastboot': return step('fastboot', 'agent', 'Restart into fastboot.')
     if not dev['linux']: return step('help', 'human', 'The Linux partition is missing after flashing the ROM. Stop here and read docs/RECOVERY.md.')
@@ -92,7 +95,8 @@ def next_step(dev, work, port, done):
 
 
 def stream(*args, **kw):
-    if subprocess.run(args, stdin=subprocess.DEVNULL, **kw).returncode: raise Stop(FAILED, 'Failed: ' + ' '.join(map(str, args[:4])))
+    # Their output goes to stderr, so --json stays readable.
+    if subprocess.run(args, stdin=subprocess.DEVNULL, stdout=sys.stderr, **kw).returncode: raise Stop(FAILED, 'Failed: ' + ' '.join(map(str, args[:4])))
 
 
 def bash():
@@ -157,17 +161,24 @@ def main(argv=None):
     try:
         if o.command == 'selftest': return selftest()
         known = ports()
+        if o.work: o.work = o.work.expanduser().resolve()  # PowerShell 5 and cmd pass ~ on as it is
+        if o.work and (o.work == REPO or REPO in o.work.parents): raise Stop(FAILED, f'--work must be a folder outside {REPO}: it will hold the only backup of your device.')
         if o.command == 'devices': return say(OK, dict(devices=known), '\n'.join(f'{k:10} {v["status"]:8} {v["name"]}, {v["soc"]}, {v["storage"]}' for k, v in known.items()))
         dev = probe()
+        # After flashing, the device runs Linux and neither adb nor fastboot sees it.
+        if not dev and o.command == 'next' and o.work and (o.work / 'state.json').exists() and 'flashed' in json.loads((o.work / 'state.json').read_text()):
+            s = next_step(None, o.work, None, ['flashed']); return say(HUMAN, dict(step=s), f'{s["id"]} ({s["who"]}): {s["what"]}')
         if not dev: raise Stop(NO_DEVICE, 'No device found. Connect it with USB debugging on, or in fastboot.')
         good, why = verdict(dev, known)
         if o.command == 'check' or not good:
             return say(OK if good else UNSUPPORTED, dict(supported=good, reasons=why, device=dev), ('SUPPORTED: ' if good else 'NOT SUPPORTED: ') + ' '.join(why))
         if not o.work: raise Stop(FAILED, 'Give a folder for downloads and the backup: --work DIR')
-        work = o.work.resolve(); work.mkdir(parents=True, exist_ok=True); port, note = dict(known[dev['codename']]), work / 'state.json'
+        work = o.work; work.mkdir(parents=True, exist_ok=True); port, note = dict(known[dev['codename']]), work / 'state.json'
         if o.edition not in port['editions']: raise Stop(FAILED, f'Editions: {", ".join(port["editions"])}')
         port['image'] = port['editions'][o.edition]
         done = json.loads(note.read_text()) if note.exists() else []
+        # Another edition was asked for than the one that was downloaded: fetch it before anything is erased.
+        if 'files' in done and 'flashed' not in done and not (work / 'files' / port['image']).exists(): done.remove('files')
         s = next_step(dev, work, port, done)
         if o.command == 'next': return say(HUMAN if s['who'] == 'human' else OK, dict(step=s, done=done), f'{s["id"]} ({s["who"]}): {s["what"]}' + (f'\nA person must type: --confirm {s["confirm"]}' if s['confirm'] else ''))
         if o.step != s['id']: raise Stop(FAILED, f'The next step is "{s["id"]}", not "{o.step}".')
@@ -176,6 +187,7 @@ def main(argv=None):
         do(s, dev, work, port, mark)
         return say(OK, dict(finished=s['id'], done=done), f'{s["id"]}: done')
     except Stop as e: return say(e.code, dict(error=str(e)), str(e))
+    except (OSError, subprocess.SubprocessError, lzma.LZMAError, EOFError) as e: return say(FAILED, dict(error=str(e)), f'Failed: {e}')
 
 
 def selftest():
@@ -184,6 +196,8 @@ def selftest():
     fast = dict(android, mode='fastboot', rom=None, root=None, bytes=None, linux=True)
     assert verdict(android, known)[0] and verdict(fast, known)[0]
     for bad in (dict(codename='muyu'), dict(rom='OS1.0.0.0'), dict(rom=''), dict(bytes=250 * 10**9)): assert not verdict(dict(android, **bad), known)[0], bad
+    assert 'NOT CHECKED' not in ' '.join(verdict(android, known)[1])
+    for dark in (dict(android, bytes=None, root=False), fast): good, why = verdict(dark, known); assert good and 'NOT CHECKED YET' in why[1]
     at = lambda dev, *done: next_step(dev, None, port, list(done))
     assert at(dict(android, unlocked=False))['id'] == 'unlock' and at(android)['id'] == 'files'
     assert at(dict(android, root=False), 'files')['id'] == 'root' and at(android, 'files')['id'] == 'backup'
@@ -194,6 +208,26 @@ def selftest():
     assert at(fast | dict(linux=False), *d, 'rom')['id'] == 'help'
     f = at(fast, *d, 'rom'); assert f['id'] == 'flash' and f['confirm']
     assert at(fast, *d, 'rom', 'flashed')['id'] == 'finish'
+    # the whole command line, with a made-up device
+    import contextlib, io, tempfile
+    global probe; real = probe
+    def ask(dev, *args):
+        global probe; probe = lambda: dev; out = io.StringIO()
+        with contextlib.redirect_stdout(out): code = main([*args, '--json'])
+        return code, json.loads(out.getvalue())
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            work = Path(d) / 'w'; (work / 'files').mkdir(parents=True); (work / 'files' / port['editions']['aocsyslabs']).touch(); state = work / 'state.json'
+            state.write_text('["files"]'); assert ask(android, 'next', '--work', str(work))[1]['step']['id'] == 'backup'
+            assert ask(android, 'next', '--work', str(work), '--edition', 'fedora')[1]['step']['id'] == 'files'
+            assert ask(None, 'next', '--work', str(work))[0] == NO_DEVICE
+            assert ask(android, 'run', 'backup', '--work', str(work), '--edition', 'nothing')[0] == FAILED
+            state.write_text('["files", "backup", "partitioned"]'); assert ask(android, 'next', '--work', str(work))[1]['step']['id'] == 'rom'
+            assert ask(android, 'run', 'rom', '--work', str(work))[0] == HUMAN and ask(android, 'run', 'rom', '--work', str(work), '--confirm', 'ROM-FLASHED')[0] == OK
+            assert ask(android, 'next', '--work', str(work))[1]['step']['id'] == 'fastboot'
+            state.write_text('["files", "backup", "partitioned", "rom", "flashed"]'); code, said = ask(None, 'next', '--work', str(work)); assert code == HUMAN and said['step']['id'] == 'finish'
+        assert ask(android, 'next', '--work', str(REPO / 'work'))[0] == FAILED
+    finally: probe = real
     for name, v in known.items(): assert v['status'] in ('native', 'porting') and v['tested_roms'] is not None, name
     print('selftest ok'); return OK
 

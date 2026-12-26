@@ -17,7 +17,7 @@
   <a href="docs/PROGRESS.md">Progres</a>
 </p>
 
-TuxMetal memasang desktop Linux lengkap di samping Android. Saat dinyalakan, muncul menu untuk memilih yang mana. Linux berjalan dengan kernel dan driver sendiri, jadi tidak ada proot, kontainer, atau mesin virtual di antaranya.
+TuxMetal memasang desktop Linux lengkap di samping Android. Saat dinyalakan, muncul menu untuk memilih yang mana; setelah Anda memakai Android, modul Magisk kecil memunculkannya lagi. Linux berjalan dengan kernel dan driver sendiri, jadi tidak ada proot, kontainer, atau mesin virtual di antaranya.
 
 > [!WARNING]
 > **Tahap alpha.** Sudah jalan di hardware asli, tetapi baru di satu tablet. Pemasangan menghapus data Android, dan kesalahan bisa membuat perangkat tidak menyala. Baca [Pemulihan](docs/RECOVERY.md) sebelum mulai.
@@ -28,7 +28,7 @@ Dokumen lain di repo ini berbahasa Inggris.
 
 | Perangkat | Status |
 |---|---|
-| **Xiaomi Pad 7** (`uke`), Snapdragon 7+ Gen 3, 8/128 GB, HyperOS `OS3.0.304.0.WOZIDXM` | **Native, sudah diuji** |
+| **Xiaomi Pad 7** (`uke`), Snapdragon 7+ Gen 3, 8/128 GB, HyperOS `OS3.0.304.0.WOZIDXM` (ROM Indonesia; ROM wilayah lain ditolak) | **Native, sudah diuji** |
 | HP atau tablet lain | Belum. [Cara menambahkannya](devices/README.md) |
 
 Tanyakan langsung ke perangkatnya. Perintah ini hanya membaca:
@@ -41,7 +41,9 @@ Perangkat baru masuk daftar setelah Linux benar-benar menyala di perangkat aslin
 
 ## Pasang
 
-Ada tiga cara, dan pemeriksaannya sama. Sambungkan tablet ke PC dengan USB debugging menyala, lalu pilih satu.
+Bootloader harus sudah terbuka dan Android sudah di-root dengan Magisk. Membuka bootloader menghapus isi tablet, dan Xiaomi bisa menyuruh Anda menunggu beberapa hari. Siapkan ROM fastboot resmi `OS3.0.304.0.WOZIDXM` di PC (Windows atau Linux), sudah diekstrak, sebelum ada yang dihapus: tanpa itu Android tidak menyala lagi. Panduannya berhenti dan memberi tahu kalau ada yang kurang.
+
+Lalu sambungkan tablet dengan USB debugging menyala, dan pilih satu dari tiga cara. Dua cara pertama menjalankan pemeriksaan yang sama; kalau dengan tangan, Anda memeriksanya sendiri.
 
 ### 1. Pakai agen AI (paling disarankan)
 
@@ -51,7 +53,7 @@ Pakai agen AI apa saja yang bisa menjalankan perintah di PC Anda. Salin ini dan 
 Pasang TuxMetal di tablet saya. Clone https://github.com/aocslabs/tuxmetal, baca AGENTS.md di dalamnya, lalu ikuti langkah demi langkah sampai finish. Jelaskan setiap langkah dalam bahasa Indonesia, dan tanya saya dulu sebelum ada yang dihapus.
 ```
 
-Agen memeriksa sendiri PC Anda, model tablet, ROM, ukuran penyimpanan, dan setiap berkas, lalu memberi tahu bagian mana yang harus Anda kerjakan di tablet. Agen wajib berhenti dan bertanya sebelum ada yang dihapus, dan tidak pernah mengunci bootloader. Aturannya ada di [AGENTS.md](AGENTS.md).
+Agen memeriksa PC Anda, model tablet, ROM, dan setiap berkas, lalu ukuran penyimpanan begitu Android sudah di-root, dan memberi tahu bagian mana yang harus Anda kerjakan di tablet. Agen wajib berhenti dan bertanya sebelum ada yang dihapus, dan tidak pernah mengunci bootloader. Aturannya ada di [AGENTS.md](AGENTS.md).
 
 ### 2. Pakai baris perintah
 
@@ -59,7 +61,7 @@ Agen memeriksa sendiri PC Anda, model tablet, ROM, ukuran penyimpanan, dan setia
 git clone https://github.com/aocslabs/tuxmetal.git
 cd tuxmetal
 python3 cli/tuxmetal.py check
-python3 cli/tuxmetal.py next --work ~/tuxmetal
+python3 cli/tuxmetal.py next --work ~/tuxmetal-work
 ```
 
 `check` hanya membaca. `next` menyebut satu langkah dan tidak mengubah apa pun: kerjakan langkah itu dengan `run LANGKAH` sebagai ganti `next`, lalu minta `next` lagi. Di Windows, tulis `python`, bukan `python3`.
@@ -68,7 +70,7 @@ python3 cli/tuxmetal.py next --work ~/tuxmetal
 
 Semua perintah dan berkasnya, tanpa alat ini: [docs/INSTALL.md](docs/INSTALL.md#by-hand) (bahasa Inggris).
 
-Logika langkahnya sudah diuji dengan perangkat tiruan. Skrip di baliknya dipakai untuk memasang tablet acuan. Keduanya belum pernah dijalankan bersama di perangkat kedua.
+Logika langkahnya sudah diuji dengan perangkat tiruan. Skrip di baliknya dipakai untuk memasang tablet acuan. Keduanya belum pernah dijalankan bersama di tablet sungguhan, dan image rilis ini belum pernah di-flash secara utuh.
 
 ## Pilihan versi
 

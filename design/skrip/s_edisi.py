@@ -2,7 +2,7 @@
 import s_inst
 from s_inst import *
 import draw, json, os
-P = r'F:\uke-dualboot\work\potret' + '\\'
+P = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'potret', '')
 goto('Pilih versi')
 if os.path.exists('edisi.ids'): run('edit.delete', ids=json.load(open('edisi.ids')))
 

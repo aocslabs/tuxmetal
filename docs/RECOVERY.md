@@ -14,6 +14,18 @@ fastboot reboot
 
 The bootloader should switch to the other slot by itself after a few failed boots, but this has not been tested yet.
 
+## The menu does not come back after using Android
+
+Android starts by itself until the Magisk module is installed, see [Getting the menu back](INSTALL.md#getting-the-menu-back-after-using-android). To go to Linux without it, in fastboot:
+
+```powershell
+fastboot set_active b
+```
+
+```powershell
+fastboot reboot
+```
+
 ## Root is lost or Android does not boot after rooting
 
 Flash the original `init_boot.img` from the ROM with the **same** version:

@@ -4,15 +4,15 @@
 set -euo pipefail
 export MSYS_NO_PATHCONV=1
 command -v cygpath > /dev/null || cygpath() { echo "$2"; }   # only Git Bash has it and needs it
-bak=$1 plan=$2; [[ ${3-} == ERASE-ANDROID-DATA ]]
+bak=$1 plan=$2; [[ ${3-} == ERASE-ANDROID-DATA ]] || { echo 'Nothing was changed: the phrase ERASE-ANDROID-DATA is missing' >&2; exit 1; }
 root() { adb shell "su -c '$1'" | tr -d '\r'; }
 hash() { sha256sum < "$1" | cut -d' ' -f1; }
-[[ $(root 'getprop ro.product.device') == uke ]]
-bytes=$(root 'blockdev --getsize64 /dev/block/sda'); [[ $bytes == $(cat "$bak/sda.bytes") ]]
+[[ $(root 'getprop ro.product.device') == uke ]] || { echo 'Nothing was changed: this is not a Xiaomi Pad 7 (uke)' >&2; exit 1; }
+bytes=$(root 'blockdev --getsize64 /dev/block/sda'); [[ $bytes == $(cat "$bak/sda.bytes") ]] || { echo 'Nothing was changed: the backup is from another tablet, or there is no root' >&2; exit 1; }
 tail=$((bytes / 4096 - 5))
 read_hash() { root "dd if=/dev/block/sda bs=4096 skip=$1 count=$2 2>/dev/null | sha256sum" | cut -d' ' -f1; }
 # The tablet must still hold exactly the table that was backed up and planned.
-[[ $(read_hash 0 6) == $(hash "$bak/sda-head.bin") && $(read_hash $tail 5) == $(hash "$bak/sda-tail.bin") ]]
+[[ $(read_hash 0 6) == $(hash "$bak/sda-head.bin") && $(read_hash $tail 5) == $(hash "$bak/sda-tail.bin") ]] || { echo 'Nothing was changed: the table on the tablet differs from the backup' >&2; exit 1; }
 [[ $(stat -c %s "$plan/new-head.bin") == 24576 && $(stat -c %s "$plan/new-tail.bin") == 20480 ]]
 for f in head tail; do
     adb push "$(cygpath -w "$plan/new-$f.bin")" /data/local/tmp/ > /dev/null

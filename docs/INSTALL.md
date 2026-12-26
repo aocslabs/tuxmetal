@@ -3,9 +3,9 @@
 > [!CAUTION]
 > **Installing erases Android's data, and a mistake can leave a tablet that does not start.** Read [Recovery](RECOVERY.md) first.
 
-For now this is only for the **Xiaomi Pad 7 (`uke`) with 128 GB** and **HyperOS OS3.0.304.0.WOZIDXM**, with an unlocked bootloader and Magisk root. Other sizes and versions were never tried.
+For now this is only for the **Xiaomi Pad 7 (`uke`) with 128 GB** and **HyperOS OS3.0.304.0.WOZIDXM** (the Indonesian ROM; other regions are refused), with an unlocked bootloader and Magisk root. Other sizes and versions were never tried.
 
-You need a PC with Python 3.9+, [adb and fastboot](https://developer.android.com/tools/releases/platform-tools), 30 GB of free space, and on Windows [Git](https://git-scm.com). You also need the official fastboot ROM of exactly the version on your tablet.
+You need a PC with Python 3.9+, [adb and fastboot](https://developer.android.com/tools/releases/platform-tools), 30 GB of free space, and on Windows [Git](https://git-scm.com). You also need the official fastboot ROM of exactly the version on your tablet, unpacked, **before** anything is erased: Android does not start again without it. A Mac was never tried.
 
 ## Guided
 
@@ -14,25 +14,37 @@ python3 cli/tuxmetal.py check
 ```
 
 ```sh
-python3 cli/tuxmetal.py next --work ~/tuxmetal
+python3 cli/tuxmetal.py next --work ~/tuxmetal-work
 ```
 
 Add `--edition fedora` to every command for KDE as Fedora ships it.
 
-`next` looks at the tablet and names one step. Run it with `run STEP --work ~/tuxmetal`, then ask for `next` again. Steps that erase something only run with a phrase you type yourself. To let an AI agent do this with you, see [AGENTS.md](../AGENTS.md).
+`next` looks at the tablet and names one step. Run it with `run STEP --work ~/tuxmetal-work`, then ask for `next` again. Steps that erase something only run with a phrase you type yourself. To let an AI agent do this with you, see [AGENTS.md](../AGENTS.md).
 
 | Step | Who | What happens |
 |---|---|---|
 | `files` | CLI | Downloads the release and checks it |
-| `root` | you | Root Android with Magisk and allow Shell |
+| `unlock` | you | Unlock the bootloader with Xiaomi's tool. **Erases the tablet** |
+| `root` | you | Root Android with Magisk and allow Shell, see [Rooting](#rooting) |
 | `backup` | CLI | Saves every partition except your files. Keep it private |
 | `partition` | CLI, after your `--confirm` | **Erases Android's data** and makes room for Linux |
-| `rom` | you | Flash the same ROM with `flash_all`, never `flash_all_lock` |
+| `rom` | you | Flash the same ROM with `flash_all`, never `flash_all_lock`, then `run rom --confirm ROM-FLASHED` |
 | `fastboot` | CLI | Restarts into fastboot |
 | `flash` | CLI, after your `--confirm` | Writes Linux, then starts it |
 | `finish` | you | Choose Linux, create your account |
 
+## Rooting
+
+1. Take `init_boot.img` out of `images/` in the ROM of exactly the version on the tablet.
+2. Patch it: copy it to the tablet and use *Install > Select and patch a file* in the [Magisk](https://github.com/topjohnwu/Magisk) app, then copy the result back to the PC. On x86_64 Linux `scripts/root-init-boot.sh` does the same without the tablet.
+3. In fastboot, the first time: `fastboot flash init_boot PATCHED.img`. When Linux is already installed: `fastboot flash init_boot_a PATCHED.img`, because Android lives in slot A.
+4. Start Android, open Magisk once, and allow superuser access for *Shell* when it asks.
+
+If Android does not start afterwards, see [Recovery](RECOVERY.md).
+
 ## By hand
+
+Nothing checks for you here. Compare yourself: model `uke`, ROM `OS3.0.304.0.WOZIDXM`, 128 GB, bootloader unlocked, Android rooted.
 
 Download the [latest release](https://github.com/aocslabs/tuxmetal/releases) into one folder: `SHA256SUMS`, `tuxmetal-boot.img`, `menu-kembali-magisk.zip` and the parts of one edition, `tuxmetal-aocsyslabs.img.xz.*` (KDE, Hyprland and Serpantinum) or `tuxmetal-fedora.img.xz*` (KDE as Fedora ships it). GitHub takes files up to 2 GB, so the large image comes in parts. On Linux or in Termux:
 
@@ -75,10 +87,10 @@ Once Linux has started, root Android again, copy `menu-kembali-magisk.zip` to it
 
 ## Coding tools
 
-The compilers are part of the next image. RSCode and Claude Code belong to your account:
+The compilers are part of the image. RSCode and the AI coding agent belong to your account:
 
 ```sh
 uke-coding
 ```
 
-Then run `claude` and sign in yourself.
+It lists what it installed. Start the agent and sign in yourself.

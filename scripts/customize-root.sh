@@ -122,7 +122,7 @@ done
 # pengaturan shares a source file with ringan, so both stay until here
 rm -rf "$root/tmp/cargo" "$root/tmp/ringan" "$root/tmp/pengaturan"
 fi
-# Ready for programming. RSCode and Claude Code belong to a user: `uke-coding` fetches them.
+# Ready for programming. RSCode and the AI coding agent belong to a user: `uke-coding` fetches them.
 in_root dnf -y install gcc-c++ clang clang-tools-extra lld lldb gdb cmake ninja-build meson golang nodejs nodejs-npm java-latest-openjdk-devel \
     python3-pip python3-devel python3-virtualenv rust cargo rustfmt clippy rust-analyzer rust-src ruby php-cli lua zig sqlite git-lfs gh jq shellcheck
 install -Dm755 "$kit/terminal/uke-coding" "$root/usr/local/bin/uke-coding"

@@ -3,9 +3,10 @@
 # Needs rooted Android over USB. Unique to this tablet: never share the output.
 set -euo pipefail
 export MSYS_NO_PATHCONV=1
-out=${1:?usage: backup.sh NEW_DIR}; [[ ! -e $out ]]; mkdir -p "$out"
+out=${1:?usage: backup.sh NEW_DIR}; [[ ! -e $out ]] || { echo "$out exists already: give a new folder" >&2; exit 1; }; mkdir -p "$out"
 root() { adb shell "su -c '$1'" | tr -d '\r'; }
-[[ $(root 'id -u') == 0 && $(root 'getprop ro.product.device') == uke ]]
+[[ $(root 'id -u') == 0 ]] || { echo 'No root: allow superuser access for "Shell" in Magisk' >&2; exit 1; }
+[[ $(root 'getprop ro.product.device') == uke ]] || { echo 'This is not a Xiaomi Pad 7 (uke)' >&2; exit 1; }
 root 'cat /proc/partitions; ls -l /dev/block/by-name; getprop ro.boot.slot_suffix' > "$out/layout.txt"
 root 'cat /sys/block/sda/device/vendor /sys/block/sda/device/model; cat /proc/cmdline /proc/bootconfig' > "$out/hardware.txt"
 bytes=$(root 'blockdev --getsize64 /dev/block/sda'); echo "$bytes" > "$out/sda.bytes"

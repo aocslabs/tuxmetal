@@ -17,7 +17,7 @@
   <a href="docs/PROGRESS.md">Progress</a>
 </p>
 
-TuxMetal puts a complete Linux desktop next to Android. A menu at power-on asks which one to start. Linux runs on its own kernel with its own drivers, so there is no proot, no container and no virtual machine in between.
+TuxMetal puts a complete Linux desktop next to Android. A menu at power-on asks which one to start; after you have used Android, a small Magisk module brings it back. Linux runs on its own kernel with its own drivers, so there is no proot, no container and no virtual machine in between.
 
 > [!WARNING]
 > **Alpha.** It runs on real hardware, but on one tablet so far. Installing erases Android's data, and a mistake can leave a device that does not start. Read [Recovery](docs/RECOVERY.md) before you begin.
@@ -26,7 +26,7 @@ TuxMetal puts a complete Linux desktop next to Android. A menu at power-on asks 
 
 | Device | Status |
 |---|---|
-| **Xiaomi Pad 7** (`uke`), Snapdragon 7+ Gen 3, 8/128 GB, HyperOS `OS3.0.304.0.WOZIDXM` | **Native, tested** |
+| **Xiaomi Pad 7** (`uke`), Snapdragon 7+ Gen 3, 8/128 GB, HyperOS `OS3.0.304.0.WOZIDXM` (Indonesian ROM; other regions are refused) | **Native, tested** |
 | Any other phone or tablet | Not yet. [How to add one](devices/README.md) |
 
 Ask the device itself. This only reads:
@@ -39,7 +39,9 @@ A device joins the list only after Linux started on the real thing. Never flash 
 
 ## Install
 
-Three ways, the same checks in all of them. Connect the tablet to your PC with USB debugging on, then pick one.
+You need an unlocked bootloader and Android rooted with Magisk. Unlocking erases the tablet, and Xiaomi may make you wait days before it allows it. Have the official fastboot ROM `OS3.0.304.0.WOZIDXM` unpacked on your PC (Windows or Linux) before anything is erased: Android does not start again without it. The guide stops and tells you what is missing.
+
+Then connect the tablet with USB debugging on and pick one of three ways. The first two run the same checks; by hand you make them yourself.
 
 ### 1. With an AI agent (recommended)
 
@@ -49,7 +51,7 @@ Use any AI coding agent that can run commands on your PC. Copy this and send it:
 Install TuxMetal on my tablet. Clone https://github.com/aocslabs/tuxmetal, read AGENTS.md in it and follow it step by step until it says finish. Explain every step in my language, and ask me before anything is erased.
 ```
 
-It checks your PC, the model, the ROM, the storage size and every file by itself, and tells you when something is yours to do on the tablet. It has to stop and ask you before anything is erased, and it never locks the bootloader. The rules it follows are in [AGENTS.md](AGENTS.md).
+It checks your PC, the model, the ROM and every file, the storage size as soon as Android is rooted, and tells you when something is yours to do on the tablet. It has to stop and ask you before anything is erased, and it never locks the bootloader. The rules it follows are in [AGENTS.md](AGENTS.md).
 
 ### 2. With the command line
 
@@ -57,7 +59,7 @@ It checks your PC, the model, the ROM, the storage size and every file by itself
 git clone https://github.com/aocslabs/tuxmetal.git
 cd tuxmetal
 python3 cli/tuxmetal.py check
-python3 cli/tuxmetal.py next --work ~/tuxmetal
+python3 cli/tuxmetal.py next --work ~/tuxmetal-work
 ```
 
 `check` only reads. `next` names one step and changes nothing: do that step with `run STEP` in place of `next`, then ask for `next` again. On Windows, write `python` instead of `python3`.
@@ -66,7 +68,7 @@ python3 cli/tuxmetal.py next --work ~/tuxmetal
 
 Every command and file, without the tool: [docs/INSTALL.md](docs/INSTALL.md#by-hand).
 
-The step logic is tested against a simulated device. The scripts behind it installed the reference tablet. The two have not yet been run together on a second device.
+The step logic is tested against a simulated device. The scripts behind it installed the reference tablet. The two have not yet been run together on a real tablet, and the image of this release has not been flashed as a whole.
 
 ## Editions
 
